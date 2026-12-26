@@ -212,15 +212,14 @@ body.touring #kpiRow,body.touring #hoverReadout{opacity:0}
 .tl-bar i{display:block;height:100%;background:var(--wh)}
 
 /* 城市条形图：方框轨道 + 纯白填充 */
-.city-bars{display:flex;flex-direction:column;gap:8px}
-.cb-row{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.02em}
-.cb-row .cn{width:42px;flex:none;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden}
-.cb-row .ct{flex:1;height:8px;background:var(--bk);border:1px solid rgba(255,255,255,.32);position:relative;overflow:hidden}
+.city-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}
+.cb-row{display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.02em;padding:3px 6px;border:1px solid rgba(255,255,255,.16);cursor:pointer}
+.cb-row .cn{width:32px;flex:none;color:rgba(255,255,255,.88);white-space:nowrap;overflow:hidden}
+.cb-row .ct{flex:1;height:6px;min-width:10px;background:var(--bk);border:1px solid rgba(255,255,255,.32);position:relative;overflow:hidden}
 .cb-row .ct i{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.72)}
-.cb-row .cv{width:20px;flex:none;text-align:right;font-family:var(--mono);color:var(--wh);font-size:11px;font-variant-numeric:tabular-nums}
-.cb-row:hover .ct i,.cb-row.on .ct i{background:var(--wh)}
-.cb-row:hover .cn,.cb-row.on .cn{color:var(--wh);font-weight:700}
-.cb-note{margin-top:10px;font-size:10px;color:rgba(255,255,255,.52);letter-spacing:.02em;line-height:1.6}
+.cb-row .cv{width:16px;flex:none;text-align:right;font-family:var(--mono);color:var(--wh);font-size:10.5px;font-variant-numeric:tabular-nums}
+.cb-row:hover,.cb-row.on{background:var(--wh);border-color:var(--wh)} .cb-row:hover .cn,.cb-row.on .cn{color:var(--bk);font-weight:700} .cb-row:hover .cv,.cb-row.on .cv{color:var(--bk)} .cb-row:hover .ct,.cb-row.on .ct{border-color:rgba(0,0,0,.4)} .cb-row:hover .ct i,.cb-row.on .ct i{background:var(--bk)}
+.cb-note{grid-column:1 / -1;margin-top:4px;font-size:10px;color:rgba(255,255,255,.62);letter-spacing:.02em;line-height:1.5}
 
 /* ---------- 探索目录：几何分段标签页 ---------- */
 .tabs{display:flex;margin:0;border-bottom:1px solid var(--wh);flex:none}
@@ -708,6 +707,12 @@ body.touring #kpiRow,body.touring #hoverReadout{opacity:0}
   .hero.cover .photo{height:180px}
   .hero.ov-hero .ov-photo{height:132px}
 }
+
+#cardCities .card-b{overflow:visible}
+@media (max-width:760px){#cardCities .card-b{overflow:visible} .city-bars{gap:5px 8px}}
+
+#rightPanel:not(.detail-mode) #cardCities .card-h{cursor:default}
+#rightPanel:not(.detail-mode) #cardCities .card-h::after{content:""}
 </style>
 </head>
 <body class="left-collapsed">
@@ -732,7 +737,7 @@ body.touring #kpiRow,body.touring #hoverReadout{opacity:0}
 
     <div class="tb-center">
       <h2>河南旅行 3D 地形沙盘</h2>
-      <div class="sub">真实高程地形 · 78 处景点 · 18 个地市</div>
+      <div class="sub">真实高程地形 · 78 处景点 · 17 个地级市全覆盖</div>
     </div>
 
     <div class="tb-side">
@@ -875,7 +880,7 @@ body.touring #kpiRow,body.touring #hoverReadout{opacity:0}
       <div class="rp-scroll" id="rightBody"></div>
     </section>
     <section class="card" id="cardCities">
-      <div class="card-h"><i class="ch-ico"></i><b>城市分布</b><small>前 8 位</small></div>
+      <div class="card-h"><i class="ch-ico"></i><b>城市分布</b><small id="cityChartSub">17 地级市全覆盖</small></div>
       <div class="card-b"><div class="city-bars" id="cityChart"></div></div>
     </section>
   </aside>
@@ -3694,7 +3699,7 @@ var ORDER=['longmen','shaolin','yuntai','yinxu','longtan','wangwushan','guanxing
  'henan-museum','erlitou','kaifengfu','daxiangguo','longting','tieta','wansuishan','yingtianmen','baimasi','guanlin','luoyigucheng','songyang','zhongyue','onlyhenan','shenhou','neixiang','nanyangwuhou','konglongyijiyuan','hangu','dikengyuan','wanxian','shangqiu','junxiangucheng','caochengxiangfu','nanwanhu',
  'wenzibwg','yuefeimiao','chenjiagou','qicheng','xushen','yangshao','tianehui','shedian','laoziguli','xinxian'];
 var KINDS=['山水','古寺','博物馆','古城古镇','古建遗址','主题演艺','世界遗产','红色'];
-var CITIES=['洛阳','郑州','开封','安阳','焦作','南阳','新乡','商丘','信阳','三门峡','济源','许昌','平顶山','周口','驻马店','鹤壁','濮阳','漯河'];
+var CITIES=['郑州','开封','洛阳','平顶山','安阳','鹤壁','新乡','焦作','濮阳','许昌','漯河','三门峡','南阳','商丘','信阳','周口','驻马店','济源']; var PREF17=CITIES.slice(0,17);
 
 var STOPS=[], byId={};
 (function(){
@@ -4256,7 +4261,7 @@ G.cities.forEach(function(c){
   el.innerHTML='<i class="c-dia"></i><span class="c-txt">'+nm+'</span>';
   labelsEl.appendChild(el);
   var lon=c.c[0], lat=c.c[1];
-  var rec={el:el,kind:'city',pos3:new THREE.Vector3(px(lon),0,pz(lat)),anchor:'bottom',w:26,h:28+nm.length*15,priority:nm==='郑州'?900:500,show:true,baseY:ySurf(lon,lat)+0.12};
+  var rec={el:el,kind:'city',pos3:new THREE.Vector3(px(lon),0,pz(lat)),anchor:'bottom',w:26,h:28+nm.length*15,priority:nm==='郑州'?1500:1250,show:true,baseY:ySurf(lon,lat)+0.12};
   cityLbls.push(rec); lblRecs.push(rec);
 });
 (T.riverLabels||[]).forEach(function(rl){
@@ -4533,7 +4538,7 @@ function renderStats(){
   var k5=document.getElementById('kpi5A'); if(k5) k5.innerHTML=nA+'<small>处</small>';
   var kw=document.getElementById('kpiWorld'); if(kw) kw.innerHTML=nWorld+'<small>处</small>';
   var sub=document.querySelector('.tb-center .sub');
-  if(sub) sub.textContent='真实高程地形 · '+STOPS.length+' 处景点 · '+cityNames.length+' 个地市';
+  var covP17top=PREF17.filter(function(c){ return (cityMap[c]||0)>0; }).length; if(sub) sub.textContent=(covP17top===17)?('真实高程地形 · '+STOPS.length+' 处景点 · 17 个地级市全覆盖'):('真实高程地形 · '+STOPS.length+' 处景点 · 覆盖 '+cityNames.length+' 个地市');
 
   // 环形图
   var box=document.getElementById('tierChart');
@@ -4552,14 +4557,19 @@ function renderStats(){
     box.innerHTML='<div class="waffle" title="每格代表约 1% 的景点占比：实心=必去，斜纹=5A，方格=精选">'+cells+'</div><div class="tier-legend">'+leg+'</div>';
   }
 
-  // 城市条形图 TOP 8
+  // 城市条形图：全部 17 个地级市 + 省直辖济源市（18 地市双列全展示）
   var cb=document.getElementById('cityChart');
   if(cb){
-    var arr=cityNames.map(function(c){ return {c:c,n:cityMap[c]}; }).sort(function(a,b){ return b.n-a.n || (a.c<b.c?-1:1); }).slice(0,8);
-    var max=arr.length?arr[0].n:1;
+    var cOrder={}; CITIES.forEach(function(c,i){ cOrder[c]=i; });
+    var arr=CITIES.map(function(c){ return {c:c,n:cityMap[c]||0}; }).sort(function(a,b){ return b.n-a.n || (cOrder[a.c]-cOrder[b.c]); });
+    var covP17=PREF17.filter(function(c){ return (cityMap[c]||0)>0; }).length;
+    var max=arr.length?Math.max.apply(null,arr.map(function(x){return x.n;})):1;
+    var csSub=document.getElementById('cityChartSub');
+    if(csSub) csSub.textContent=(covP17===17)?'17 地级市全覆盖':('覆盖 '+covP17+'/17 市');
+    var noteTxt=(covP17===17?'17 个地级市全部覆盖':('已覆盖 '+covP17+'/17 个地级市'))+(cityMap['济源']?('，另含省直辖济源市（共 '+cityNames.length+' 地市）'):'')+' · 点击筛选';
     cb.innerHTML=arr.map(function(x){
-      return '<div class="cb-row'+(state.city===x.c?' on':'')+'" data-city="'+x.c+'" title="点击筛选 '+x.c+'"><span class="cn">'+x.c+'</span><span class="ct"><i style="width:'+Math.round(x.n/max*100)+'%"></i></span><span class="cv">'+x.n+'</span></div>';
-    }).join('')+'<div class="cb-note">点击条形可按城市筛选景点；共覆盖 '+cityNames.length+' 个地市</div>';
+      return '<div class="cb-row'+(state.city===x.c?' on':'')+'" data-city="'+x.c+'" title="点击筛选 '+x.c+'（'+x.n+' 处）"><span class="cn">'+x.c+'</span><span class="ct"><i style="width:'+Math.round(x.n/max*100)+'%"></i></span><span class="cv">'+x.n+'</span></div>';
+    }).join('')+'<div class="cb-note">'+noteTxt+'</div>';
     Array.prototype.forEach.call(cb.querySelectorAll('.cb-row'),function(row){
       row.style.cursor='pointer';
       row.addEventListener('click',function(){
@@ -4613,6 +4623,7 @@ function buildChips(){
 var fltPop=$('#fltPop'), fltCityBtn=$('#fltCityBtn'), fltKindBtn=$('#fltKindBtn'), fltClear=$('#fltClear');
 function syncFlt(){
   if(!fltPop) return;
+  $$('#cityChart .cb-row').forEach(function(r){ r.classList.toggle('on', r.getAttribute('data-city')===state.city); });
   $$('#cityChips .chip').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-city')===state.city); });
   $$('#kindChips .chip').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-kind')===state.kind); });
   var cv=$('#fltCityVal'), kv=$('#fltKindVal');
@@ -4860,19 +4871,34 @@ function updateLabels(){
       if(state.routeId){ var rr=ROUTES.filter(function(x){return x.id===state.routeId;})[0]; if(rr && rr.stops.indexOf(r.stop.id)<0){ r.el.style.display='none'; continue; } }
       if(r.priority<200 && camD>23 && r.stop.id!==state.activeId){ r.el.style.display='none'; continue; }
       r._pri=r.priority+(r.stop.id===state.activeId?5000:0);
-    } else if(r.kind==='city'){ if(!state.tgl.cities){ r.el.style.display='none'; continue; } r._pri=r.priority+(state.activeId?'':30); }
+    } else if(r.kind==='city'){ if(!state.tgl.cities){ r.el.style.display='none'; continue; } r._pri=r.priority+(state.activeId?0:40); }
     else if(r.kind==='river'){ if(!state.tgl.rivers){ r.el.style.display='none'; continue; } r._pri=r.priority; }
     tmpV.copy(r.pos3).project(camera);
     if(tmpV.z>1 || tmpV.z<-1){ r.el.style.display='none'; continue; }
     var x=(tmpV.x+1)*W2, y=(-tmpV.y+1)*H2;
     if(x<-160||x>vw+160||y<-80||y>vh+80){ r.el.style.display='none'; continue; }
+    if(r.kind==='city'){ var _cw=r.el.offsetWidth, _ch=r.el.offsetHeight; if(_cw>0&&_ch>0){ r.w=_cw; r.h=_ch; } }
     var w=r.w, h=r.h, cands=[];
     if(r.kind==='pin'){
       cands.push({x:x, y:y, rect:[x-w/2, y-h-4, w, h], tr:'xy'});
       cands.push({x:x+12+w/2, y:y-6, rect:[x+11, y-6-h/2, w, h], tr:'side'});
       cands.push({x:x-12-w/2, y:y-6, rect:[x-11-w, y-6-h/2, w, h], tr:'side'});
       cands.push({x:x, y:y-30, rect:[x-w/2, y-32-h, w, h], tr:'xy'});
-    } else if(r.kind==='city'){ cands.push({x:x, y:y, rect:[x-w/2-2, y-h-2, w+4, h+4], tr:'xy'}); }
+    } else if(r.kind==='city'){
+      // 多候选位避让：正上/更高上、正下、左右侧多个距离，让普通图钉去避让城市名，避免城市名被挤没
+      var upOff=[3, 30, 58, 88, 120];
+      for(var uy=0; uy<upOff.length; uy++){
+        var byU=y-upOff[uy];
+        cands.push({x:x, y:byU, rect:[x-w/2-2, byU-h-2, w+4, h+4], tr:'xy'});
+      }
+      var byD=y+h+8;
+      cands.push({x:x, y:byD, rect:[x-w/2-2, byD-h-2, w+4, h+4], tr:'xy'});
+      var cxOffs=[w/2+10, -(w/2+10), w/2+36, -(w/2+36), w/2+62, -(w/2+62)];
+      for(var sxI=0; sxI<cxOffs.length; sxI++){
+        var cxS=x+cxOffs[sxI], cyS=y-h/2-2;
+        cands.push({x:cxS, y:cyS, rect:[cxS-w/2-2, cyS-h/2-2, w+4, h+4], tr:'side'});
+      }
+    }
     else if(r.kind==='river'){ cands.push({x:x,y:y,rect:[x-w/2,y-h/2,w,h],tr:'center'}); cands.push({x:x,y:y+18,rect:[x-w/2,y+18-h/2,w,h],tr:'center'}); cands.push({x:x,y:y-18,rect:[x-w/2,y-18-h/2,w,h],tr:'center'}); cands.push({x:x+34,y:y,rect:[x+34-w/2,y-h/2,w,h],tr:'center'}); cands.push({x:x-34,y:y,rect:[x-34-w/2,y-h/2,w,h],tr:'center'}); }
     else if(r.kind==='food'){
       var fdx=w/2+22, fsteps=[0,1,-1,2,-2], frowsD=[16,44,72,104,136,168], frowsU=[30,58,88,116];
@@ -5093,7 +5119,7 @@ function onResize(){
 window.addEventListener('resize',onResize);
 
 buildChips(); renderList(); renderRoutes(); renderFoods(); renderOverview(); renderStats();
-(function(){ var ch=document.querySelector('#cardCities .card-h'); if(ch) ch.addEventListener('click',function(){ rightPanel.classList.toggle('city-open'); }); })(); applyToggles(); applyExag(1.6);
+(function(){ var ch=document.querySelector('#cardCities .card-h'); if(ch) ch.addEventListener('click',function(){ if(rightPanel.classList.contains('detail-mode')) rightPanel.classList.toggle('city-open'); }); })(); applyToggles(); applyExag(1.6);
 if(isNarrow()){ toggleLeft(false); toggleRight(false); } else { toggleLeft(true); toggleRight(true); }
 setTimeout(function(){ var l=$('#loading'); if(l) l.classList.add('hide'); }, 350);
 setTimeout(function(){ var l=$('#loading'); if(l) l.classList.add('hide'); }, 3500);
