@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23000%22%2F%3E%3Cpolygon%20points%3D%2216%2C4%2027%2C16%2016%2C16%22%20fill%3D%22%23fff%22%2F%3E%3Cpolygon%20points%3D%2216%2C4%205%2C16%2016%2C16%22%20fill%3D%22%23cfcfcf%22%2F%3E%3Cpolygon%20points%3D%2216%2C28%205%2C16%2016%2C16%22%20fill%3D%22%23777%22%2F%3E%3Cpolygon%20points%3D%2216%2C28%2027%2C16%2016%2C16%22%20fill%3D%22%23222%22%2F%3E%3Cpolygon%20points%3D%2216%2C4%2027%2C16%2016%2C28%205%2C16%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>豫见中原 · 河南旅行 3D 地形沙盘</title>
@@ -833,7 +832,7 @@ body.touring #kpiRow,body.touring #hoverReadout{opacity:0}
 
       <section class="tabpane" id="pane-foods">
         <div class="pane-scroll">
-          <div class="food-note">以下为编辑整理的河南代表性味道，<b>不是官方榜单</b>，不含价格与营业信息。</div>
+          <div class="food-note">以下为编辑整理的河南 <b>18 地市</b>代表性味道（共 18 道），<b>不是官方榜单</b>，不含价格与营业信息。</div>
           <div id="foodList"></div>
         </div>
       </section>
@@ -2635,13 +2634,23 @@ window.ROUTES = [
 /* 美食（编辑整理，非官方榜单） */
 window.FOODS = [
  {city:'郑州', name:'烩面', img:'assets/food-huimian.jpg', emoji:'🍜', desc:'羊肉老汤配宽面，河南人的“一碗治愈”。', lon:113.65, lat:34.76},
- {city:'周口', name:'逍遥镇胡辣汤', img:'assets/food-xiaoyaozhen.jpg', emoji:'🥣', desc:'胡椒与骨汤打底，配油条或水煎包是标配早餐。', lon:114.70, lat:33.62},
  {city:'开封', name:'灌汤包', img:'assets/food-guantangbao.jpg', emoji:'🥟', desc:'“提起像灯笼，放下像菊花”，先开窗后喝汤。', lon:114.35, lat:34.79},
  {city:'洛阳', name:'洛阳水席', img:'assets/food-mudanyancai.jpg', emoji:'🍲', desc:'二十四道汤汤水水，牡丹燕菜是头牌。', lon:112.45, lat:34.66},
+ {city:'平顶山', name:'郏县饸饹面', img:'assets/food-helemian.jpg', emoji:'🍜', desc:'饸饹床现压的圆面筋道弹牙，浇上羊肉臊子和红油辣子。', lon:113.21, lat:33.97},
  {city:'安阳', name:'道口烧鸡', img:'assets/food-daokoushaoji.jpg', emoji:'🍗', desc:'滑县道口镇名吃，卤香入骨。', lon:114.55, lat:35.58},
- {city:'信阳', name:'南湾鱼 · 信阳毛尖', img:'assets/food-nanwanyu.jpg', emoji:'🐟', desc:'一鱼多吃配一杯毛尖，豫南的鲜与清香。', lon:114.02, lat:32.12},
+ {city:'鹤壁', name:'淇河鲫鱼', img:'assets/food-qihejiyu.jpg', emoji:'🐟', desc:'淇河活水养出的鲫鱼清炖成奶白汤，肉嫩汤鲜。', lon:114.30, lat:35.75},
+ {city:'新乡', name:'红焖羊肉', img:'assets/food-hongmenyangrou.jpg', emoji:'🍲', desc:'大块羊肉红焖至酥烂入味，红亮油润，秋冬围锅最暖。', lon:113.93, lat:35.30},
  {city:'焦作', name:'怀庆驴肉 / 铁棍山药', img:'assets/food-lvroushanyao.jpg', emoji:'🥘', desc:'太行山麓的踏实滋味，秋冬进补首选。', lon:113.25, lat:35.22},
- {city:'漯河', name:'北舞渡胡辣汤', img:'assets/food-beiwudu.jpg', emoji:'🌶️', desc:'与逍遥镇并称的两大胡辣汤流派之一，口味更醇厚。', lon:113.58, lat:33.58}
+ {city:'濮阳', name:'壮馍', img:'assets/food-zhuangmo.jpg', emoji:'🫓', desc:'千层酥皮裹着羊肉大葱馅，鏊子烙到金黄，外酥里香。', lon:115.03, lat:35.76},
+ {city:'许昌', name:'禹州焖子', img:'assets/food-yuzhoumenzi.jpg', emoji:'🥘', desc:'红薯粉条蒸压成块，切片煎到外焦里糯，蘸蒜汁更香。', lon:113.49, lat:34.16},
+ {city:'漯河', name:'北舞渡胡辣汤', img:'assets/food-beiwudu.jpg', emoji:'🌶️', desc:'与逍遥镇并称的两大胡辣汤流派之一，口味更醇厚。', lon:113.58, lat:33.58},
+ {city:'三门峡', name:'灵宝羊肉汤', img:'assets/food-lingbaoyangrou.jpg', emoji:'🍲', desc:'羊骨大火熬出奶白浓汤，配羊肉、羊血和烧饼，暖到心里。', lon:110.89, lat:34.52},
+ {city:'南阳', name:'方城烩面', img:'assets/food-fangchenghuimian.jpg', emoji:'🍜', desc:'宽厚面片久煮不烂，羊汤打底，一碗下肚踏实满足。', lon:113.01, lat:33.25},
+ {city:'商丘', name:'柘城垛子羊肉', img:'assets/food-duozhiyangrou.jpg', emoji:'🥩', desc:'整羊卤熟压成垛、大刀切片，肉薄紧实，香而不膻。', lon:115.30, lat:34.09},
+ {city:'信阳', name:'南湾鱼 · 信阳毛尖', img:'assets/food-nanwanyu.jpg', emoji:'🐟', desc:'一鱼多吃配一杯毛尖，豫南的鲜与清香。', lon:114.02, lat:32.12},
+ {city:'周口', name:'逍遥镇胡辣汤', img:'assets/food-xiaoyaozhen.jpg', emoji:'🥣', desc:'胡椒与骨汤打底，配油条或水煎包是标配早餐。', lon:114.70, lat:33.62},
+ {city:'驻马店', name:'确山凉粉', img:'assets/food-queshanliangfen.jpg', emoji:'🥗', desc:'凉粉切条浇上蒜汁辣油，爽滑筋道，酸辣开胃。', lon:114.03, lat:32.80},
+ {city:'济源', name:'鸡蛋不翻儿', img:'assets/food-jidanbufan.jpg', emoji:'🥞', desc:'米浆配鸡蛋在鏊子上单面烙成，外酥里嫩，名字就来自“不用翻面”。', lon:112.60, lat:35.07}
 ];
 </script>
 <script>
